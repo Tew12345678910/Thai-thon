@@ -123,7 +123,7 @@ jobs:
           make all --jobs 4
       - name: Test
         run: |
-          ./python.exe -m test --multiprocess 0 --timeout 4500 --verbose2 --verbose3
+          ./python -m test --multiprocess 0 --timeout 4500 --verbose2 --verbose3
 
   linux:
     name: ${{ matrix.target }} (${{ matrix.debug && 'Debug' || 'Release' }})
