@@ -1,8 +1,6 @@
 # Thai-thon
 
-เขียนคำสั่งแบบไทยใจดี แล้วให้ระบบแปลเป็น Python/CLI ปกติให้เอง
-
-ถ้า Python คืองู ตัวนี้คืองูที่พูดไทยได้
+ภาษางูเหลือม (Thai-thon) คือ python ที่เขียนด้วยภาษาไทย
 
 ## TL;DR
 
@@ -83,34 +81,55 @@ thaithon แปลสคริปต์ไทย hello.thpy
 thaithon --แปลอย่างเดียว โคลนไพธอน cpython-main
 ```
 
-## คีย์เวิร์ดไทยที่รองรับ (ชุดหลัก)
+## ตารางแมปคำสั่งไทยกับต้นฉบับ
 
-- `ถ้า`, `อื่นถ้า`, `อื่น`
-- `สำหรับ`, `ขณะที่`
-- `ฟังก์ชัน`, `คลาส`, `คืนค่า`
-- `นำเข้า`, `จาก`, `เป็น`
-- `และ`, `หรือ`, `ไม่`, `ใน`, `คือ`
-- `จริง`, `เท็จ`, `ว่าง`
-- `พิมพ์`, `ช่วง`, `ความยาว`
+### คีย์เวิร์ดไทย -> คีย์เวิร์ด Python
 
-## คำสั่ง CLI ที่รองรับ
+| Thai     | Original |
+| -------- | -------- |
+| ถ้า      | if       |
+| อื่นถ้า  | elif     |
+| อื่น     | else     |
+| สำหรับ   | for      |
+| ขณะที่   | while    |
+| ฟังก์ชัน | def      |
+| คลาส     | class    |
+| คืนค่า   | return   |
+| นำเข้า   | import   |
+| จาก      | from     |
+| เป็น     | as       |
+| และ      | and      |
+| หรือ     | or       |
+| ไม่      | not      |
+| ใน       | in       |
+| คือ      | is       |
+| จริง     | True     |
+| เท็จ     | False    |
+| ว่าง     | None     |
+| พิมพ์    | print    |
+| ช่วง     | range    |
+| ความยาว  | len      |
 
-```bash
-# git/python workflow
-thaithon โคลนไพธอน
-thaithon โคลนไพธอน cpython-main
-thaithon ฟอร์กไพธอน
-thaithon สร้างวีเอ็นวี .venv
-thaithon ติดตั้ง requests pytest
-thaithon ติดตั้ง -r requirements.txt
-thaithon รัน app.py
-thaithon รันโมดูล http.server 8000
-thaithon ทดสอบ
-thaithon ตรวจ
-thaithon จัดรูปแบบ
-thaithon เชลล์ git status
-thaithon ฟีเจอร์ล่าสุด
-```
+### คำสั่ง CLI ไทย -> คำสั่งต้นฉบับ
+
+| Thai command                         | Original command                                                                |
+| ------------------------------------ | ------------------------------------------------------------------------------- |
+| thaithon ช่วย                        | Internal help output                                                            |
+| thaithon โคลนไพธอน [target]          | git clone --depth 1 https://github.com/python/cpython.git [target]              |
+| thaithon ฟอร์กไพธอน                  | gh repo fork python/cpython --clone                                             |
+| thaithon สร้างวีเอ็นวี [env_name]    | uv venv [env_name] or python -m venv [env_name]                                 |
+| thaithon ติดตั้ง [packages...]       | uv pip install [packages...] or python -m pip install [packages...]             |
+| thaithon ติดตั้ง -r requirements.txt | uv pip install -r requirements.txt or python -m pip install -r requirements.txt |
+| thaithon รัน app.py                  | python app.py                                                                   |
+| thaithon รัน <module> [args...]      | python -m <module> [args...]                                                    |
+| thaithon รันโมดูล <module> [args...] | python -m <module> [args...]                                                    |
+| thaithon รันไทย hello.thpy [args...] | Internal Thai-script transpile then execute                                     |
+| thaithon แปลสคริปต์ไทย hello.thpy    | Internal Thai-script transpile (translation mode)                               |
+| thaithon ทดสอบ [args...]             | python -m pytest [args...] (defaults to -q)                                     |
+| thaithon ตรวจ [target]               | ruff check [target] (defaults to .)                                             |
+| thaithon จัดรูปแบบ [target]          | ruff format [target] (defaults to .)                                            |
+| thaithon เชลล์ <command...>          | Pass-through shell command                                                      |
+| thaithon ฟีเจอร์ล่าสุด               | Internal latest Python features output                                          |
 
 โหมด cheeky:
 
@@ -155,12 +174,14 @@ thaithon ฟีเจอร์ล่าสุด
 - กติกาชุมชน: CODE_OF_CONDUCT.md
 - นโยบายความปลอดภัย: SECURITY.md
 
+*
+
 ## License
 
-รีโปนี้มีโค้ดจากหลายแหล่ง จึงใช้การแยกลิขสิทธิ์ดังนี้:
+This repository contains code from multiple sources, so the licensing is split as follows:
 
-- โค้ดที่มาจาก CPython ใช้ Python Software Foundation License (ดู LICENSE)
-- โค้ดที่เป็นส่วนของ Thai-thon ใช้ MIT License (ดู LICENSE-MIT)
-- รายละเอียดการแยกขอบเขตลิขสิทธิ์ดู NOTICE.md
+- Code from CPython is licensed under the Python Software Foundation License (see LICENSE).
+- Code that is part of Thai-thon is licensed under the MIT License (see LICENSE-MIT).
+- See NOTICE.md for details on license scope and attribution.
 
-แถมท้าย: ถ้าเจองูจริงให้วิ่ง แต่ถ้าเจอ `SyntaxError` ให้อ่าน traceback ก่อน
+*
